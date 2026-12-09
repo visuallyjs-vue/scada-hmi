@@ -1,262 +1,1123 @@
 :root {
-    --vjs-shmi-bg:#4e4a4a;
-    --vjs-shmi-node-bg:#636363;
-    --vjs-shmi-text-hl:#ececec;
+    /* Classic ISA-101 Light-Gray Control Room Palette */
+    --vjs-shmi-canvas: #D4D8DC;
+    --vjs-shmi-grid: #C6CCD2;
+    --vjs-shmi-banner-bg: #C5CBD3;
+    --vjs-shmi-bar-bg: #DDE1E6;
+    --vjs-shmi-panel-bg: #E6E9ED;
+    --vjs-shmi-card-bg: #D6DBE1;
+    --vjs-shmi-border: #A7B0BC;
+    --vjs-shmi-border-strong: #8E97A3;
 
-    --vjs-shmi-hl:#afc1d4;
-    --vjs-shmi-hover: #cdbaba;
+    /* Equipment Luminance States (No Green!) */
+    --vjs-shmi-active-fill: #F2F4F7;
+    --vjs-shmi-inactive-fill: #7E8792;
+    --vjs-shmi-stroke: #38404A;
+    --vjs-shmi-pipe: #4A525D;
 
-    --vjs-shmi-default:#A9A9A9;
+    /* Typography */
+    --vjs-shmi-text: #111827;
+    --vjs-shmi-text-muted: #4B5563;
+    --vjs-shmi-hl: #3B526B;
+    --vjs-shmi-hover: #C2CAD4;
 
-    --vjs-shmi-disabled:#616161;
-    --vjs-shmi-stopped:#9E9E9E;
-    --vjs-shmi-running:#2E7D32;
+    /* ISA-18.2 / ISA-101 Alarm Priorities (Color Reserved for Abnormal States) */
+    --vjs-shmi-low: #1976D2;
+    --vjs-shmi-medium: #FBC02D;
+    --vjs-shmi-high: #F57C00;
+    --vjs-shmi-critical: #D32F2F;
 
-    /* --- ALARMS --- */
-    --vjs-shmi-low:#1976D2;
-    --vjs-shmi-medium:#FBC02D;
-    --vjs-shmi-high:#F57C00;
-    --vjs-shmi-critical:#D32F2F;
-
-
+    --vjs-shmi-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+/* ------------------------ WORKSTATION SHELL ---------------------------------- */
+
 .vjs-shmi-container {
-    width:100%;
-    height:800px;
-    outline:1px solid;
-    display:flex;
-    --vjs-grid-lines-color:#807575;
+    width: 100%;
+    height: 820px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--vjs-shmi-border-strong);
+    background-color: var(--vjs-shmi-canvas);
+    color: var(--vjs-shmi-text);
+    overflow: hidden;
+    position: relative;
+
+    --vjs-grid-lines-color: var(--vjs-shmi-grid);
     --vjs-resize-handle-color: var(--vjs-shmi-hl);
     --vjs-resize-handle-fill-color: var(--vjs-shmi-hl);
-    --vjs-resize-frame-line-width:3px;
-    --vjs-resize-rotate-leader-width:3px;
-    --vjs-edge-handle-bg:var(--vjs-shmi-hl);
-    --vjs-edge-handle-hover-bg:var(--vjs-shmi-hover);
+    --vjs-edge-handle-bg: var(--vjs-shmi-hl);
+    --vjs-edge-handle-hover-bg: #1F2937;
+}
+
+.vjs-shmi-workspace {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    position: relative;
+}
+
+/* ------------------------ GLOBAL ALARM BANNER / DESIGN BANNER ---------------- */
+
+.vjs-alarm-banner-wrap {
+    position: relative;
+    z-index: 40;
+    flex-shrink: 0;
+}
+
+.vjs-alarm-banner,
+.vjs-design-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 14px;
+    min-height: 38px;
+    background-color: var(--vjs-shmi-banner-bg);
+    border-bottom: 1px solid var(--vjs-shmi-border-strong);
+    font-size: 12px;
+    color: var(--vjs-shmi-text);
+    flex-shrink: 0;
+}
+
+.vjs-design-banner-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vjs-design-pill {
+    font-family: var(--vjs-shmi-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background-color: #B4BCC6;
+    color: var(--vjs-shmi-text);
+}
+
+.vjs-design-title {
+    font-family: var(--vjs-shmi-mono);
+    font-weight: 700;
+    color: var(--vjs-shmi-text);
+}
+
+.vjs-design-banner-meta,
+.vjs-design-banner-status {
+    font-family: var(--vjs-shmi-mono);
+    font-size: 11px;
+    color: var(--vjs-shmi-text-muted);
+}
+
+.vjs-alarm-counts {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.vjs-alarm-drawer-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--vjs-shmi-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--vjs-shmi-text);
+    background-color: var(--vjs-shmi-panel-bg);
+    border: 1px solid var(--vjs-shmi-border-strong);
+    border-radius: 3px;
+    padding: 2px 8px;
+    cursor: pointer;
+}
+
+.vjs-alarm-drawer-toggle:hover {
+    background-color: #FFFFFF;
+}
+
+.vjs-alarm-count-pill {
+    font-family: var(--vjs-shmi-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 3px;
+    border: none;
+    background-color: #B4BCC6;
+    color: var(--vjs-shmi-text-muted);
+    cursor: pointer;
+}
+
+.vjs-alarm-ticker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+    justify-content: center;
+}
+
+.vjs-alarm-ticker-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    color: var(--vjs-shmi-text);
+    font-family: var(--vjs-shmi-mono);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 3px;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.vjs-alarm-ticker-btn:hover {
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
+.vjs-alarm-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.vjs-alarm-dot.is-unack,
+.vjs-alarm-badge.is-unack {
+    animation: vjs-alarm-pulse 1.1s ease-in-out infinite;
+}
+
+.vjs-alarm-ticker-tag {
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.vjs-alarm-ticker-sep {
+    opacity: 0.5;
+}
+
+.vjs-alarm-ticker-msg {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.vjs-alarm-ack-btn,
+.vjs-alarm-close-btn {
+    padding: 2px 10px;
+    border-radius: 3px;
+    background-color: var(--vjs-shmi-panel-bg);
+    border: 1px solid var(--vjs-shmi-border-strong);
+    color: var(--vjs-shmi-text);
+    font-family: var(--vjs-shmi-mono);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.vjs-alarm-ack-btn:hover,
+.vjs-alarm-close-btn:hover {
+    background-color: #FFFFFF;
+}
+
+.vjs-alarm-acked-tag,
+.vjs-alarm-normal-msg,
+.vjs-alarm-clock {
+    font-family: var(--vjs-shmi-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--vjs-shmi-text-muted);
+    font-size: 12px;
+}
+
+/* Expandable Active Alarm List Drawer */
+.vjs-alarm-drawer {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--vjs-shmi-panel-bg);
+    border-bottom: 2px solid var(--vjs-shmi-border-strong);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    font-size: 12px;
+}
+
+.vjs-alarm-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 14px;
+    background-color: var(--vjs-shmi-card-bg);
+    border-bottom: 1px solid var(--vjs-shmi-border);
+    font-family: var(--vjs-shmi-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--vjs-shmi-text-muted);
+}
+
+.vjs-alarm-drawer-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vjs-alarm-drawer-empty {
+    padding: 14px;
+    text-align: center;
+    font-family: var(--vjs-shmi-mono);
+    color: var(--vjs-shmi-text-muted);
+}
+
+.vjs-alarm-drawer-list {
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.vjs-alarm-drawer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 14px;
+    border-bottom: 1px solid var(--vjs-shmi-border);
+}
+
+.vjs-alarm-drawer-row:hover {
+    background-color: var(--vjs-shmi-card-bg);
+}
+
+.vjs-alarm-row-focus {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: none;
+    padding: 2px 0;
+    text-align: left;
+    color: var(--vjs-shmi-text);
+    cursor: pointer;
+    min-width: 0;
+}
+
+.vjs-alarm-row-tag {
+    font-family: var(--vjs-shmi-mono);
+    font-weight: 700;
+    width: 72px;
+    flex-shrink: 0;
+}
+
+.vjs-alarm-row-name {
+    color: var(--vjs-shmi-text-muted);
+    width: 140px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.vjs-alarm-row-msg {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.vjs-alarm-row-right {
+    flex-shrink: 0;
+}
+
+/* ------------------------ HIERARCHY & MODE BAR ------------------------------- */
+
+.vjs-hierarchy-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 14px;
+    background-color: var(--vjs-shmi-bar-bg);
+    border-bottom: 1px solid var(--vjs-shmi-border);
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.vjs-hierarchy-crumbs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--vjs-shmi-mono);
+}
+
+.vjs-crumb {
+    padding: 2px 8px;
+    border-radius: 3px;
+    color: var(--vjs-shmi-text-muted);
+}
+
+.vjs-crumb.is-active {
+    background-color: #B8C0CA;
+    color: var(--vjs-shmi-text);
+    font-weight: 700;
+}
+
+.vjs-crumb-sep {
+    color: var(--vjs-shmi-border-strong);
+}
+
+.vjs-mode-switcher {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.vjs-mode-label {
+    font-family: var(--vjs-shmi-mono);
+    color: var(--vjs-shmi-text-muted);
+    font-size: 11px;
+}
+
+.vjs-mode-btn {
+    padding: 3px 10px;
+    border-radius: 3px;
+    border: 1px solid var(--vjs-shmi-border);
+    background: transparent;
+    color: var(--vjs-shmi-text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.vjs-mode-btn:hover {
+    background-color: var(--vjs-shmi-hover);
+}
+
+.vjs-mode-btn.is-active {
+    background-color: #B8C0CA;
+    border-color: var(--vjs-shmi-border-strong);
+    font-weight: 700;
+}
+
+/* ------------------------ LEFT DOCKED PALETTE (EDIT MODE) -------------------- */
+
+.vjs-palette-dock {
+    width: 224px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--vjs-shmi-panel-bg);
+    border-right: 1px solid var(--vjs-shmi-border);
+    min-height: 0;
+}
+
+.vjs-palette-dock-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    font-family: var(--vjs-shmi-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--vjs-shmi-text-muted);
+    background-color: var(--vjs-shmi-card-bg);
+    border-bottom: 1px solid var(--vjs-shmi-border);
+}
+
+.vjs-palette-dock-hint {
+    font-size: 10px;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.vjs-palette-dock-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.vjs-palette-group {
+    margin-bottom: 12px;
+}
+
+.vjs-palette-group-title {
+    font-family: var(--vjs-shmi-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--vjs-shmi-text-muted);
+    background-color: var(--vjs-shmi-card-bg);
+    padding: 4px 8px;
+    border-radius: 3px;
+    margin-bottom: 6px;
+}
+
+.vjs-palette-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.vjs-palette-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 4px;
+    border-radius: 4px;
+    border: 1px solid var(--vjs-shmi-border);
+    background-color: #EEF1F4;
+    cursor: grab;
+    user-select: none;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.vjs-palette-item:hover {
+    background-color: #FFFFFF;
+    border-color: var(--vjs-shmi-hl);
+}
+
+.vjs-palette-item-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+}
+
+.vjs-palette-item-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--vjs-shmi-text);
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* ------------------------ LEVEL 2 CANVAS & RICH JSX NODES -------------------- */
+
+.vjs-level2-canvas {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    background-color: var(--vjs-shmi-canvas);
+}
+
+.vjs-canvas-watermark {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    z-index: 10;
+    pointer-events: none;
+    font-family: var(--vjs-shmi-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--vjs-shmi-text-muted);
 }
 
 .vjs-surface {
-    width:100%;
-    height:100%;
-    background-color: var(--vjs-shmi-bg);
+    width: 100%;
+    height: 100%;
+    background-color: var(--vjs-shmi-canvas);
 }
 
+/* Override VisuallyJs default react node box so our ISA-5.1 silhouettes sit cleanly on canvas */
+.vjs-react-node {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
 
-/* ------------------------ INSPECTOR ----------------------------------------- */
+.vjs-scada-node {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    user-select: none;
+    cursor: pointer;
+}
 
-.vjs-inspector-pane {
+.vjs-selected > .vjs-scada-node::after {
+    content: "";
     position: absolute;
-    top: 5rem;
-    left: 1rem;
-    width: 250px;
-    z-index: 100;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 8px;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-    color: white;
-    padding: 15px;
+    inset: -5px;
+    border: 2px dashed var(--vjs-shmi-hl);
+    border-radius: 6px;
+    pointer-events: none;
+}
+
+.vjs-scada-node-tag {
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-family: var(--vjs-shmi-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--vjs-shmi-text);
+    pointer-events: none;
+}
+
+.vjs-scada-node-glyph {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vjs-scada-node-badges {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.vjs-manual-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    background-color: #1F2937;
+    color: #F9FAFB;
+    border: 1px solid #FFFFFF;
+    font-family: var(--vjs-shmi-mono);
+    font-size: 10.5px;
+    font-weight: 800;
+}
+
+.vjs-scada-readout {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 90px;
+    padding: 3px 5px 4px 5px;
+    border-radius: 3px;
+    background-color: #E5E8EC;
+    border: 1px solid var(--vjs-shmi-border-strong);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    pointer-events: none;
+}
+
+.vjs-scada-readout.is-placeholder {
+    background-color: #DFE3E8;
+    border-style: dashed;
+    padding: 2px 6px;
+}
+
+.vjs-scada-readout-val {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+    font-family: var(--vjs-shmi-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--vjs-shmi-text);
+    line-height: 1.1;
+}
+
+.vjs-scada-readout-unit {
+    font-size: 9.5px;
+    font-weight: 500;
+    color: var(--vjs-shmi-text-muted);
+}
+
+.vjs-scada-readout-placeholder {
+    font-family: var(--vjs-shmi-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #6B7280;
+    white-space: nowrap;
+}
+
+.vjs-mai-mini-svg {
+    width: 82px;
+    height: 13px;
+    display: block;
+}
+
+.vjs-scada-discrete-state {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--vjs-shmi-mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--vjs-shmi-text-muted);
+    letter-spacing: 0.04em;
+    pointer-events: none;
+}
+
+/* Docked surface zoom/fit controls */
+.vjs-controls {
+    position: absolute !important;
+    top: auto !important;
+    bottom: 12px !important;
+    left: 12px !important;
+    background: var(--vjs-shmi-panel-bg) !important;
+    border: 1px solid var(--vjs-shmi-border-strong) !important;
+    border-radius: 4px !important;
+    padding: 4px !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12) !important;
+    color: var(--vjs-shmi-text) !important;
+}
+
+.vjs-controls i {
+    background-color: var(--vjs-shmi-card-bg);
+    color: var(--vjs-shmi-text);
+    border-radius: 3px;
+}
+
+.vjs-controls i:hover {
+    background-color: var(--vjs-shmi-hover);
+}
+
+@keyframes vjs-alarm-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* ------------------------ RIGHT DOCKED PANEL (FACEPLATE / INSPECTOR) --------- */
+
+.vjs-right-dock {
+    width: 280px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--vjs-shmi-panel-bg);
+    border-left: 1px solid var(--vjs-shmi-border);
+    color: var(--vjs-shmi-text);
+    overflow-y: auto;
+}
+
+.vjs-dock-empty {
+    padding: 24px 16px;
+    text-align: left;
+}
+
+.vjs-dock-empty-title {
+    font-family: var(--vjs-shmi-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--vjs-shmi-text-muted);
+    margin-bottom: 8px;
+}
+
+.vjs-dock-empty-desc {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--vjs-shmi-text-muted);
+}
+
+/* ------------------------ LEVEL 3 FACEPLATE (OPERATE MODE) ------------------- */
+
+.vjs-faceplate {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    font-size: 12px;
+}
+
+.vjs-faceplate-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    background-color: var(--vjs-shmi-card-bg);
+    border-bottom: 1px solid var(--vjs-shmi-border);
+    color: var(--vjs-shmi-text);
+}
+
+.vjs-faceplate-tag {
+    font-family: var(--vjs-shmi-mono);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.vjs-faceplate-name {
+    font-size: 12px;
+    opacity: 0.88;
+}
+
+.vjs-faceplate-status-pill {
+    font-family: var(--vjs-shmi-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background-color: rgba(0, 0, 0, 0.14);
+    flex-shrink: 0;
+}
+
+.vjs-faceplate-body {
+    flex: 1;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.vjs-faceplate-card {
+    background-color: var(--vjs-shmi-card-bg);
+    border: 1px solid var(--vjs-shmi-border);
+    border-radius: 4px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.vjs-faceplate-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.vjs-faceplate-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.vjs-fp-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--vjs-shmi-text-muted);
+}
+
+.vjs-fp-muted {
+    color: var(--vjs-shmi-text-muted);
+    font-size: 12px;
+}
+
+.vjs-fp-mono {
+    font-family: var(--vjs-shmi-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.vjs-fp-pv {
+    font-family: var(--vjs-shmi-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.vjs-fp-unit {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--vjs-shmi-text-muted);
+}
+
+.vjs-fp-state {
+    font-family: var(--vjs-shmi-mono);
+    font-weight: 700;
+}
+
+.vjs-fp-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.vjs-fp-step-btn {
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    border: 1px solid var(--vjs-shmi-border-strong);
+    background-color: var(--vjs-shmi-panel-bg);
+    color: var(--vjs-shmi-text);
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0;
+}
+
+.vjs-fp-step-btn:hover {
+    background-color: #FFFFFF;
+}
+
+.vjs-fp-sp-val {
+    min-width: 62px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.vjs-fp-mode-toggle {
+    display: inline-flex;
+    border: 1px solid var(--vjs-shmi-border-strong);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.vjs-fp-mode-btn {
+    padding: 3px 9px;
+    border: none;
+    background-color: var(--vjs-shmi-panel-bg);
+    color: var(--vjs-shmi-text-muted);
+    font-family: var(--vjs-shmi-mono);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.vjs-fp-mode-btn.is-active {
+    background-color: #B8C0CA;
+    color: var(--vjs-shmi-text);
+}
+
+.vjs-fp-mode-btn.is-active.is-man {
+    background-color: #1F2937;
+    color: #F9FAFB;
+}
+
+.vjs-mai-svg {
+    width: 100%;
+    height: 22px;
+    margin-top: 2px;
+}
+
+.vjs-trend-svg {
+    width: 100%;
+    height: 44px;
+    margin-top: 2px;
+}
+
+.vjs-fp-action-btn {
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 4px;
+    background-color: var(--vjs-shmi-card-bg);
+    border: 1px solid var(--vjs-shmi-border-strong);
+    color: var(--vjs-shmi-text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.vjs-fp-action-btn:hover:not(:disabled) {
+    background-color: var(--vjs-shmi-hover);
+}
+
+.vjs-fp-action-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.vjs-faceplate-alarm-box {
+    background-color: var(--vjs-shmi-card-bg);
+    border: 1.5px solid var(--vjs-shmi-critical);
+    border-radius: 4px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.vjs-fp-alarm-msg {
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.vjs-fp-alarm-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vjs-fp-ack-btn,
+.vjs-fp-clear-btn {
+    flex: 1;
+    padding: 5px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.vjs-fp-clear-btn {
+    background-color: var(--vjs-shmi-panel-bg);
+    border-color: var(--vjs-shmi-border-strong);
+    color: var(--vjs-shmi-text);
+}
+
+.vjs-fp-clear-btn:hover {
+    background-color: #FFFFFF;
+}
+
+.vjs-fp-acked {
+    flex: 1;
+    font-family: var(--vjs-shmi-mono);
+    color: var(--vjs-shmi-text-muted);
+    font-size: 11px;
+}
+
+.vjs-faceplate-footer {
+    padding: 8px 12px;
+    font-family: var(--vjs-shmi-mono);
+    font-size: 11px;
+    color: var(--vjs-shmi-text-muted);
+    background-color: var(--vjs-shmi-card-bg);
+    border-top: 1px solid var(--vjs-shmi-border);
+}
+
+/* ------------------------ ENGINEERING INSPECTOR (EDIT MODE) ------------------ */
+
+.vjs-inspector-dock-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
 }
 
 .vjs-inspector-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 15px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding-bottom: 10px;
+    padding: 10px 12px;
+    background-color: var(--vjs-shmi-card-bg);
+    border-bottom: 1px solid var(--vjs-shmi-border);
+}
+
+.vjs-inspector-kicker {
+    font-family: var(--vjs-shmi-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--vjs-shmi-text-muted);
 }
 
 .vjs-inspector-header h3 {
-    margin: 0;
-    font-size: 1.1rem;
+    margin: 2px 0 0 0;
+    font-size: 14px;
+    font-family: var(--vjs-shmi-mono);
+    color: var(--vjs-shmi-text);
 }
 
 .vjs-inspector-header .close-button {
     background: transparent;
     border: none;
-    color: white;
+    color: var(--vjs-shmi-text-muted);
     cursor: pointer;
-    padding: 0;
-    opacity: 0.7;
-    transition: opacity 0.2s;
+    padding: 2px;
 }
 
 .vjs-inspector-header .close-button:hover {
-    opacity: 1;
+    color: var(--vjs-shmi-text);
 }
 
 .vjs-inspector-properties {
+    padding: 12px;
     display: flex;
     flex-direction: column;
+    gap: 10px;
 }
 
 .vjs-inspector-field {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
 }
 
 .vjs-inspector-property-label {
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 11px;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.025em;
+    letter-spacing: 0.04em;
+    color: var(--vjs-shmi-text-muted);
 }
 
-.vjs-inspector-field input {
+.vjs-inspector-field input[type="text"],
+.vjs-inspector-field input[type="number"],
+.vjs-inspector-field select {
     width: 100%;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 4px;
-    padding: 6px;
-    color: white;
+    background-color: #FFFFFF;
+    border: 1px solid var(--vjs-shmi-border-strong);
+    border-radius: 3px;
+    padding: 6px 8px;
+    color: var(--vjs-shmi-text);
+    font-size: 12px;
+    font-family: var(--vjs-shmi-mono);
+    font-variant-numeric: tabular-nums;
     box-sizing: border-box;
 }
 
-.vjs-inspector-field input:focus {
+.vjs-inspector-field input:focus,
+.vjs-inspector-field select:focus {
     outline: none;
-    border-color: rgba(255, 255, 255, 0.5);
+    border-color: var(--vjs-shmi-hl);
 }
 
-.vjs-field-desc {
-    font-size: 12px;
-    color: #9ca3af;
-    margin-top: 2px;
+.vjs-inspector-divider {
+    margin-top: 6px;
+    padding-top: 12px;
+    border-top: 1px solid var(--vjs-shmi-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
-
-.vjs-palette {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    width: 200px;
-    max-height: calc(100% - 40px);
-    overflow-y: auto;
-    z-index: 100;
-    background: rgba(255, 255, 255, 0.1) !important;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2) !important;
-    border-radius: 8px;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-    padding: 15px !important;
-    color: var(--vjs-shmi-default);
+.vjs-inspector-section-title {
+    font-family: var(--vjs-shmi-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--vjs-shmi-text-muted);
 }
 
-.vjs-shape-library-palette-set-title {
-    background-color: transparent !important;
-    color:var(--vjs-shmi-text-hl);
-    font-weight: bold;
+.vjs-inspector-analog-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
-
-.vjs-shape-library-palette-shape svg {
-    fill: var(--vjs-shmi-default);;
-    stroke: var(--vjs-shmi-default);
+.vjs-inspector-row-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
 }
 
-[data-vjs-bg] {
-    fill:var(--vjs-shmi-node-bg);
-}
-
-.vjs-drag-active [data-vjs-bg] {
-    fill:#5999d2ab;
-}
-
-.vjs-drag-hover [data-vjs-bg] {
-    fill:#1d619ef7;
-}
-
-.vjs-inspector input[type='color'] {
-    height: 40px;
-}
-
-.vjs-inspector-field {
-    margin:0.5rem 0;
-}
-
-.vjs-edge-type-picker:not(.vjs-edge-type-picker-selected) >div:hover {
-    background-color: var(--vjs-shmi-hl);
-    opacity: 0.9;
+.vjs-edge-type-picker:not(.vjs-edge-type-picker-selected) > div:hover {
+    background-color: var(--vjs-shmi-hover);
 }
 
 .vjs-edge-type-picker-selected {
-    background-color: var(--vjs-shmi-hl);
+    background-color: #B8C0CA;
 }
 
-
-.vjs-radio-group label {
-    display: flex;
-    align-items: center;
-    cursor:pointer;
-    margin:0.25rem 0;
-    color: #d4d4d4;
-    font-size: 13px;
-    text-transform: uppercase;
-}
-
-.vjs-inspector-field .vjs-radio-group  input {
-    width:auto;
-    margin-right:0.5rem;
-    margin-top: -1px;
-}
-
-
-
-.vjs-controls {
-    background: rgba(255, 255, 255, 0.1) !important;
-    backdrop-filter: blur(10px);
-    padding: 7px;
-    color: white;
-    top: 0.5rem;
-    border-radius: 5px;
-    left: 1rem;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-}
-
-.vjs-export-controls {
-    left:12rem;
-}
-
-.vjs-controls i {
-    background-color: var(--vjs-shmi-default);
-    color: white;
-}
-
-.vjs-overlay text {
-    fill:#a9a9a9;
-}
-
-/* ----------------- ALARMS --------------------------------- */
-
-[data-alarm='Critical'] :is(path,rect,circle) {
-    stroke:var(--vjs-shmi-critical) !important;
-}
-
-[data-alarm='High'] :is(path,rect,circle) {
-    stroke:var(--vjs-shmi-high) !important;
-}
-
-[data-alarm='Medium'] :is(path,rect,circle) {
-    stroke:var(--vjs-shmi-medium) !important;
-}
-
-[data-alarm='Low'] :is(path,rect,circle) {
-    stroke:var(--vjs-shmi-low) !important;
-}
-
-/* ----------------- / ALARMS --------------------------------- */
+/* ------------------------ ANIMATED DATA LINK --------------------------------- */
 
 @keyframes dashdraw {
     0% {
-        stroke-dashoffset:10;
+        stroke-dashoffset: 10;
     }
 }
 
 .data-link-edge {
-    stroke-dasharray:5;
-    animation: dashdraw .5s linear infinite;
+    stroke-dasharray: 5;
+    animation: dashdraw 0.5s linear infinite;
 }

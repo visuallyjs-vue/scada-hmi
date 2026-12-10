@@ -1,5 +1,6 @@
-import { InspectorComponent, useSurface } from "@visuallyjs/browser-ui-react";
-import { isNode, type Node } from "@visuallyjs/browser-ui";
+import { useMemo } from "react";
+import { InspectorComponent, SparklineComponent, useSurface } from "@visuallyjs/browser-ui-react";
+import { isNode, type Node, type SparklineOptions } from "@visuallyjs/browser-ui";
 import {
     ALARM_META,
     isControllableEquipment,
@@ -8,7 +9,61 @@ import {
     type ScadaDesignNodeData
 } from "./constants";
 import { useScadaRuntime } from "./ScadaRuntimeContext";
-import { MovingAnalogIndicator, TrendSparkline } from "./MovingAnalogIndicator";
+import { MovingAnalogIndicator } from "./MovingAnalogIndicator";
+
+interface FaceplateTrendProps {
+    values: number[];
+    min: number;
+    max: number;
+    nroz?: [number, number];
+    sp?: number;
+    unit?: string;
+    strokeColor: string;
+}
+
+function FaceplateTrend({
+    values,
+    min,
+    max,
+    nroz,
+    sp,
+    unit,
+    strokeColor
+}: FaceplateTrendProps) {
+    const nrozLow = nroz?.[0];
+    const nrozHigh = nroz?.[1];
+
+    const options = useMemo<Omit<SparklineOptions, "data" | "url" | "dataSource" | "dataSourceFilter" | "vertex">>(() => ({
+        variant: "area",
+        curve: "linear",
+        strokeWidth: 1.8,
+        strokeColor,
+        fillColor: strokeColor,
+        fillOpacity: 0.12,
+        min,
+        max,
+        maxPoints: 30,
+        referenceBand:
+            nrozLow !== undefined && nrozHigh !== undefined
+                ? { from: nrozLow, to: nrozHigh, color: "#8E98A6", opacity: 0.25 }
+                : undefined,
+        referenceLine:
+            sp !== undefined
+                ? { value: sp, color: "#52606D", dashed: true }
+                : undefined,
+        markers: { last: true, radius: 2.5 },
+        valueFormatter: (v: number) => `${v}${unit ? ` ${unit}` : ""}`
+    }), [min, max, nrozLow, nrozHigh, sp, strokeColor, unit]);
+
+    return (
+        <SparklineComponent
+            className="vjs-faceplate-sparkline"
+            data={values}
+            options={options}
+            interactive
+        />
+    );
+}
 
 export default function Faceplate() {
     const diagram = useSurface();
@@ -149,9 +204,14 @@ export default function Faceplate() {
                                                 {String(data.tankType || data.pumpType || data.exchangerType || data.type)}
                                             </span>
                                         </div>
-                                        <TrendSparkline
+                                        <FaceplateTrend
                                             values={runtime.trend}
-                                            color={hasAlarm ? alarmMeta.color : "#38404A"}
+                                            min={min}
+                                            max={max}
+                                            nroz={data.nroz}
+                                            sp={activeSp}
+                                            unit={data.unit}
+                                            strokeColor={hasAlarm ? alarmMeta.color : "#38404A"}
                                         />
                                     </section>
                                 )}

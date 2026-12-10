@@ -7,6 +7,7 @@ import {
 import { createDiagramOptions } from "./diagram-options.tsx";
 import modelOptions from "./model-options.ts";
 import { useScadaRuntime } from "./ScadaRuntimeContext";
+import HarnessControlBar from "./HarnessControlBar";
 
 interface Level2CanvasProps {
     url?: string;
@@ -28,6 +29,7 @@ export default function Level2Canvas({ url }: Level2CanvasProps) {
                 <ControlsComponent />
                 <GridBackgroundComponent />
             </SurfaceComponent>
+            {mode === "operate" && <HarnessControlBar />}
         </div>
     );
 }

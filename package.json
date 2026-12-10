@@ -1,18 +1,19 @@
 {
   "name": "visuallyjs-react-scada-hmi",
   "private": true,
-  "version": "1.2.13",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "rebuild": "rm package-lock.json;rm -rf node_modules/@visuallyjs*;rm -rf node_modules/.vite;npm i"
   },
   "dependencies": {
+    "@visuallyjs/browser-ui-react": "2.0.0",
     "react": "^19.1.1",
-    "react-dom": "^19.1.1",
-    "@visuallyjs/browser-ui-react": "^1.2.13"
+    "react-dom": "^19.1.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.36.0",

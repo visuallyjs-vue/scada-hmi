@@ -901,10 +901,11 @@
     margin-top: 2px;
 }
 
-.vjs-trend-svg {
+.vjs-faceplate-sparkline {
+    display: block;
     width: 100%;
-    height: 44px;
-    margin-top: 2px;
+    height: 56px;
+    margin-top: 4px;
 }
 
 .vjs-fp-action-btn {
@@ -1120,4 +1121,139 @@
 .data-link-edge {
     stroke-dasharray: 5;
     animation: dashdraw 0.5s linear infinite;
+}
+
+
+/* ------------------------ RUNTIME HARNESS CONTROL BAR ------------------------ */
+
+.vjs-harness-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 6px 12px;
+    background-color: var(--vjs-shmi-bar-bg);
+    border-top: 1px solid var(--vjs-shmi-border-strong);
+    box-shadow: 0 -2px 6px rgba(17, 24, 39, 0.08);
+    font-size: 11px;
+    color: var(--vjs-shmi-text);
+}
+
+.vjs-harness-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.vjs-harness-faults {
+    flex-wrap: wrap;
+}
+
+.vjs-harness-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 10.5px;
+    color: var(--vjs-shmi-text-muted);
+    margin-right: 2px;
+}
+
+.vjs-harness-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--vjs-shmi-inactive-fill);
+    border: 1px solid var(--vjs-shmi-stroke);
+}
+
+.vjs-harness-dot.is-running {
+    background-color: #1F2937;
+    box-shadow: 0 0 0 2px rgba(31, 41, 55, 0.2);
+}
+
+.vjs-harness-label {
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    color: var(--vjs-shmi-text-muted);
+}
+
+.vjs-harness-btn,
+.vjs-harness-preset-btn {
+    padding: 3px 8px;
+    border-radius: 3px;
+    border: 1px solid var(--vjs-shmi-border-strong);
+    background-color: var(--vjs-shmi-panel-bg);
+    color: var(--vjs-shmi-text);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    line-height: 1.3;
+}
+
+.vjs-harness-btn:hover,
+.vjs-harness-preset-btn:hover {
+    background-color: var(--vjs-shmi-hover);
+}
+
+.vjs-harness-btn.is-active,
+.vjs-harness-preset-btn.is-active {
+    background-color: var(--vjs-shmi-hl);
+    border-color: var(--vjs-shmi-hl);
+    color: #FFFFFF;
+}
+
+.vjs-harness-preset-btn.is-fault.is-active {
+    background-color: #B91C1C;
+    border-color: #991B1B;
+    color: #FFFFFF;
+}
+
+.vjs-harness-segmented {
+    display: inline-flex;
+    border: 1px solid var(--vjs-shmi-border-strong);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.vjs-harness-seg-btn {
+    padding: 3px 7px;
+    border: none;
+    border-right: 1px solid var(--vjs-shmi-border);
+    background-color: var(--vjs-shmi-panel-bg);
+    color: var(--vjs-shmi-text);
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--vjs-shmi-mono);
+    cursor: pointer;
+}
+
+.vjs-harness-seg-btn:last-child {
+    border-right: none;
+}
+
+.vjs-harness-seg-btn:hover {
+    background-color: var(--vjs-shmi-hover);
+}
+
+.vjs-harness-seg-btn.is-active {
+    background-color: var(--vjs-shmi-hl);
+    color: #FFFFFF;
+}
+
+.vjs-harness-ticks {
+    font-family: var(--vjs-shmi-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--vjs-shmi-text-muted);
+    min-width: 38px;
+    text-align: right;
 }

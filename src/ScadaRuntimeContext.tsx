@@ -1,4 +1,12 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import {
+    createContext,
+    useCallback,
+    useContext,
+    useMemo,
+    useRef,
+    useState,
+    type ReactNode
+} from "react";
 import type { ControlMode, RuntimeDeviceState, ViewMode } from "./constants";
 
 export type TelemetryPatch = Partial<RuntimeDeviceState>;
@@ -132,9 +140,11 @@ export interface ScadaRuntimeContextValue {
     mode: ViewMode;
     setMode: (mode: ViewMode) => void;
     runtimeMap: Record<string, RuntimeDeviceState>;
+    getRuntimeSnapshot: () => Record<string, RuntimeDeviceState>;
     getDeviceRuntime: (id: string, isValve?: boolean, defaultSp?: number) => RuntimeDeviceState;
     applyTelemetryPatch: (id: string, patch: TelemetryPatch) => void;
     applyTelemetryBatch: (batch: Record<string, TelemetryPatch>) => void;
+    resetRuntime: () => void;
     ackAlarm: (id: string) => void;
     ackAllAlarms: () => void;
     clearAlarm: (id: string, resetPv?: number) => void;
@@ -151,15 +161,38 @@ interface ScadaRuntimeProviderProps {
     children: ReactNode;
 }
 
+function cloneRuntimeState(
+    source: Record<string, RuntimeDeviceState>
+): Record<string, RuntimeDeviceState> {
+    const copy: Record<string, RuntimeDeviceState> = {};
+    for (const [id, state] of Object.entries(source)) {
+        copy[id] = {
+            ...state,
+            trend: state.trend ? [...state.trend] : undefined
+        };
+    }
+    return copy;
+}
+
 export function ScadaRuntimeProvider({
     initialMode = "edit",
     initialRuntime = INITIAL_RUNTIME_STATE,
     children
 }: ScadaRuntimeProviderProps) {
     const [mode, setMode] = useState<ViewMode>(initialMode);
-    const [runtimeMap, setRuntimeMap] = useState<Record<string, RuntimeDeviceState>>(() => ({
-        ...initialRuntime
-    }));
+    const [runtimeMap, setRuntimeMap] = useState<Record<string, RuntimeDeviceState>>(() =>
+        cloneRuntimeState(initialRuntime)
+    );
+    const runtimeMapRef = useRef<Record<string, RuntimeDeviceState>>(runtimeMap);
+    runtimeMapRef.current = runtimeMap;
+
+    const getRuntimeSnapshot = useCallback((): Record<string, RuntimeDeviceState> => {
+        return runtimeMapRef.current;
+    }, []);
+
+    const resetRuntime = useCallback(() => {
+        setRuntimeMap(cloneRuntimeState(initialRuntime));
+    }, [initialRuntime]);
 
     const getDeviceRuntime = useCallback(
         (id: string, isValve = false, defaultSp?: number): RuntimeDeviceState => {
@@ -242,9 +275,11 @@ export function ScadaRuntimeProvider({
         mode,
         setMode,
         runtimeMap,
+        getRuntimeSnapshot,
         getDeviceRuntime,
         applyTelemetryPatch,
         applyTelemetryBatch,
+        resetRuntime,
         ackAlarm,
         ackAllAlarms,
         clearAlarm,
@@ -254,9 +289,11 @@ export function ScadaRuntimeProvider({
     }), [
         mode,
         runtimeMap,
+        getRuntimeSnapshot,
         getDeviceRuntime,
         applyTelemetryPatch,
         applyTelemetryBatch,
+        resetRuntime,
         ackAlarm,
         ackAllAlarms,
         clearAlarm,

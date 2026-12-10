@@ -65,34 +65,6 @@ export function MovingAnalogIndicator({
     );
 }
 
-export function TrendSparkline({ values, color }: { values: number[]; color: string }) {
-    const min = Math.min(...values) * 0.96;
-    const max = Math.max(...values) * 1.04 || 1;
-    const w = 212;
-    const h = 36;
-    const pts = values
-        .map((v, i) => {
-            const x = 4 + (i / Math.max(1, values.length - 1)) * w;
-            const y = 4 + h - ((v - min) / (max - min || 1)) * h;
-            return `${x.toFixed(1)},${y.toFixed(1)}`;
-        })
-        .join(" ");
-
-    return (
-        <svg viewBox="0 0 220 44" className="vjs-trend-svg" aria-label="30-Minute Trend">
-            <line x1="2" y1="22" x2="218" y2="22" stroke="#A7B0BC" strokeDasharray="3 3" strokeWidth="1" />
-            <polyline
-                points={pts}
-                fill="none"
-                stroke={color}
-                strokeWidth="1.8"
-                strokeLinejoin="round"
-                strokeLinecap="round"
-            />
-        </svg>
-    );
-}
-
 /**
  * ISA-101 / ISA-18.2 redundant alarm badge (Color + Geometric Shape + Priority Number).
  */

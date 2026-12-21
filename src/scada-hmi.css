@@ -524,8 +524,8 @@
     background-color: var(--vjs-shmi-canvas);
 }
 
-/* Override VisuallyJs default react node box so our ISA-5.1 silhouettes sit cleanly on canvas */
-.vjs-react-node {
+/* Override VisuallyJs default Vue node box so our ISA-5.1 silhouettes sit cleanly on canvas */
+.vjs-vue-node {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;

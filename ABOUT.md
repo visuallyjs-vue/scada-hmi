@@ -8,6 +8,8 @@ ready: true
 
 Build interactive SCADA/HMI displays with drag-and-drop industrial equipment, pumps, valves, tanks, pipework and instrumentation. Switch between design and operating modes to explore simulated process telemetry, equipment controls, alarms, historical trends and fault scenarios.
 
+> **For coding agents.** This guide explains how the starter works and where to make changes. If you already have it running, jump to [Architecture](#architecture).
+
 ## Architecture
 
 The model stores the plant design and equipment selection. A separate runtime holds operating mode, live readings and alarms. `Level2Canvas` stays mounted when the operator changes mode, keeping the selection in the same diagram.
